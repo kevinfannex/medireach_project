@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bills</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen">
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-indigo-600 to-blue-700 text-white px-6 py-4 shadow-lg">
+    <h1 class="text-2xl font-bold">MedReach</h1>
+</header>
+
+<div class="flex pt-20">
+
+<!-- SIDEBAR -->
+<aside class="w-64 fixed left-0 top-20 bottom-0 bg-white/80 backdrop-blur-lg shadow-lg p-4">
+    <nav class="space-y-2 font-medium">
+        <a href="index.html" class="nav-item">🏠 Dashboard</a>
+        <a href="patients.html" class="nav-item">👤 Patients</a>
+        <a href="pharmacies.html" class="nav-item">💊 Pharmacies</a>
+        <a href="labs.html" class="nav-item">🧪 Labs</a>
+        <a href="bills.html" class="nav-item bg-indigo-100">🧾 Bills</a>
+        <a href="reports.html" class="nav-item">📊 Reports</a>
+    </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="ml-64 w-full p-10">
+
+<h2 class="text-3xl font-bold mb-6">🧾 Bills</h2>
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+<!-- CREATE BILL -->
+<div class="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl p-6">
+    <h3 class="text-xl font-semibold mb-4">Create Bill</h3>
+
+    <select id="patientSelect" class="input"></select>
+    <select id="pharmacySelect" class="input"></select>
+
+    <input id="amount" type="number" placeholder="Amount" class="input">
+    <input id="billDetails" placeholder="Bill details" class="input">
+
+    <button onclick="createBill()" class="btn">Create Secure Bill</button>
+</div>
+
+<!-- BILL CARDS -->
+<div class="xl:col-span-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="billCards"></div>
+</div>
+
+</div>
+
+</main>
+</div>
+
+<style>
+.nav-item{padding:10px 16px;border-radius:10px;display:block}
+.nav-item:hover{background:#eef2ff}
+.input{width:100%;padding:12px;border-radius:14px;border:1px solid #ccc;margin-bottom:14px}
+.btn{width:100%;padding:12px;border-radius:16px;
+     background:linear-gradient(to right,#2563eb,#4f46e5);
+     color:white;font-weight:600}
+.btn:hover{opacity:.9}
+.bill-card{
+ background:white;border-radius:20px;padding:18px;
+ box-shadow:0 10px 25px rgba(0,0,0,.12);
+ transition:.3s
+}
+.bill-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.2)}
+</style>
+
+<script src="js/config.js"></script>
+<script src="js/bills.js"></script>
+</body>
+</html>

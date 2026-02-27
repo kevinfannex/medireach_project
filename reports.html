@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reports</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen">
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-indigo-600 to-blue-700 text-white px-6 py-4 shadow-lg">
+    <h1 class="text-2xl font-bold">MedReach</h1>
+</header>
+
+<div class="flex pt-20">
+
+<aside class="w-64 fixed left-0 top-20 bottom-0 bg-white/80 backdrop-blur-lg shadow-lg p-4">
+<nav class="space-y-2 font-medium">
+ <a href="index.html" class="nav-item">🏠 Dashboard</a>
+ <a href="patients.html" class="nav-item">👤 Patients</a>
+ <a href="pharmacies.html" class="nav-item">💊 Pharmacies</a>
+ <a href="labs.html" class="nav-item">🧪 Labs</a>
+ <a href="bills.html" class="nav-item">🧾 Bills</a>
+ <a href="reports.html" class="nav-item bg-indigo-100">📊 Reports</a>
+</nav>
+</aside>
+
+<main class="ml-64 w-full p-10">
+
+<h2 class="text-3xl font-bold mb-6">📊 Reports</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-10 text-center">
+ <div class="card"><p>Patients</p><b id="pc">0</b></div>
+ <div class="card"><p>Pharmacies</p><b id="phc">0</b></div>
+ <div class="card"><p>Labs</p><b id="lc">0</b></div>
+ <div class="card"><p>Bills</p><b id="bc">0</b></div>
+ <div class="card"><p>Revenue</p><b id="rev">₹0</b></div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+<div class="bg-white rounded-2xl shadow-xl p-6">
+<h3 class="font-semibold mb-4">Patient-wise Spending</h3>
+<table class="table"><tbody id="patientReport"></tbody></table>
+</div>
+
+<div class="bg-white rounded-2xl shadow-xl p-6">
+<h3 class="font-semibold mb-4">Pharmacy-wise Revenue</h3>
+<table class="table"><tbody id="pharmacyReport"></tbody></table>
+</div>
+
+</div>
+
+</main>
+</div>
+
+<style>
+.nav-item{padding:10px 16px;border-radius:10px;display:block}
+.nav-item:hover{background:#eef2ff}
+.card{background:white;padding:20px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.table td{padding:8px;border-bottom:1px solid #ddd}
+</style>
+
+<script src="js/config.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>
